@@ -107,6 +107,8 @@ Python 3.10+ · requests · pandas · openpyxl · Dify（可视化工作流版�
 
 节点链路：用户输入 → 代码执行（地理编码）→ HTTP 请求（周边检索）→ 代码执行（解析）→ 迭代（逐类遍历 6 类设施）→ 代码执行（过滤与统计）→ LLM（转述三段报告）→ 代码执行（一致性自检）→ 输出。
 
+![Dify 工作流编排](docs/img/workflow.png)
+
 导入方法：Dify 1.21 及以上版本，新建工作流应用 → 导入 DSL → 选择该文件。
 
 导入后需要自行配置两项，仓库内不含任何密钥：
@@ -125,6 +127,8 @@ Python 3.10+ · requests · pandas · openpyxl · Dify（可视化工作流版�
 │   └── pipeline.py      主流程：读取小区、分类检索、过滤统计、导出
 ├── dify/
 │   └── 15分钟生活圈体检.yml   Dify 工作流 DSL（不含密钥）
+├── docs/img/
+│   └── workflow.png     工作流编排截图
 ├── data/raw/
 │   └── communities.csv  小区清单
 ├── .env.example
