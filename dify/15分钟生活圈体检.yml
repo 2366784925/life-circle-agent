@@ -1,0 +1,818 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 15 分钟生活圈体检
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/volcengine_maas:0.0.59@479292e3c1812820e9e2ad617ca7ed4f578e380cbf7c03d03f37b0e54668a705
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 15 分钟生活圈体检
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1797845084233-source-1797845197380-target
+      source: '1797845084233'
+      sourceHandle: source
+      target: '1797845197380'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1797845197380-source-1797845219201-target
+      source: '1797845197380'
+      sourceHandle: source
+      target: '1797845219201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1797845219201-source-1797845225949-target
+      source: '1797845219201'
+      sourceHandle: source
+      target: '1797845225949'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1797845225949-source-1797845232749-target
+      source: '1797845225949'
+      sourceHandle: source
+      target: '1797845232749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1797845232749-source-1797845248143-target
+      source: '1797845232749'
+      sourceHandle: source
+      target: '1797845248143'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        sourceType: iteration-start
+        targetType: code
+      id: 1797845232749start-source-1797847205088-target
+      source: 1797845232749start
+      sourceHandle: source
+      target: '1797847205088'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1797845248143-source-1797845254693-target
+      source: '1797845248143'
+      sourceHandle: source
+      target: '1797845254693'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1797845254693-source-1797845262413-target
+      source: '1797845254693'
+      sourceHandle: source
+      target: '1797845262413'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1797845262413-source-1797845284390-target
+      selected: false
+      source: '1797845262413'
+      sourceHandle: source
+      target: '1797845284390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        sourceType: code
+        targetType: http-request
+      id: 1797847205088-source-1797847212976-target
+      source: '1797847205088'
+      sourceHandle: source
+      target: '1797847212976'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        sourceType: http-request
+        targetType: code
+      id: 1797847212976-source-1797848335221-target
+      source: '1797847212976'
+      sourceHandle: source
+      target: '1797848335221'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        desc: a
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: 万科城市之光
+          hint: ''
+          label: 小区名称
+          max_length: 64
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: community
+      height: 137
+      id: '1797845084233'
+      position:
+        x: 69.28932211108946
+        y: 194.31875913286808
+      positionAbsolute:
+        x: 69.28932211108946
+        y: 194.31875913286808
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main():\n    cats = [\n        {\n            \"cat\": \"医疗\",\n\
+          \            \"types\": \"090000\",\n            \"keywords\": \"\",\n \
+          \           \"allow\": \"医院,诊所,卫生院,社区卫生,门诊,卫生服务\",\n            \"deny\"\
+          : \"药房,药店,医药,保健,美容,眼镜,动物医院,动物诊所,营养屋,健康管理,体检,宠物,兽医\",\n            \"rescue\"\
+          : \"\",\n            \"name_only\": False,\n            \"threshold\": 500,\n\
+          \            \"min_count\": 1,\n        },\n        {\n            \"cat\"\
+          : \"教育\",\n            \"types\": \"141200\",\n            \"keywords\"\
+          : \"幼儿园|小学\",\n            \"allow\": \"幼儿园,小学\",\n            \"deny\"\
+          : \"培训,咨询,教育科技,早教,托育,中学,大学,栋,号楼,学区,家属楼,幼教集团,幼儿学院\",\n            \"rescue\"\
+          : \"\",\n            \"name_only\": False,\n            \"threshold\": 500,\n\
+          \            \"min_count\": 1,\n        },\n        {\n            \"cat\"\
+          : \"商业\",\n            \"types\": \"060000\",\n            \"keywords\"\
+          : \"菜市场|农贸市场|生鲜超市|综合超市\",\n            \"allow\": \"菜市场,农贸市场,生鲜,超市,综合市场\"\
+          ,\n            \"deny\": \"便利店,烟酒,水果店,水果超市,服装,餐饮,药店,百货,菜籽,调料,种子,干货\",\n\
+          \            \"rescue\": \"生鲜\",\n            \"name_only\": False,\n  \
+          \          \"threshold\": 500,\n            \"min_count\": 1,\n        },\n\
+          \        {\n            \"cat\": \"文体\",\n            \"types\": \"110000\"\
+          ,\n            \"keywords\": \"公园|广场|图书馆|文化中心|体育场|体育馆\",\n            \"\
+          allow\": \"公园,图书馆,体育场,体育馆,文化馆,文化中心,文化广场,休闲广场,健身广场,体育广场,人民广场,健身路径\",\n  \
+          \          \"deny\": \"桌游,瑜伽,会馆,清吧,酒吧,酒馆,KTV,网咖,电竞,游艺,棋牌,影城,影院,电影院,健身工作室,健身馆,健身中心,俱乐部,游泳馆,爬行馆,宠物,爬宠,游乐,乐园,电玩,鬼屋,民宿,老干部,学院,学校,商场,购物,旅行社,会所,培训,工作室,美食,百货,商业,高尔夫,夜市,旧址\"\
+          ,\n            \"rescue\": \"\",\n            \"name_only\": True,\n   \
+          \         \"threshold\": 500,\n            \"min_count\": 1,\n        },\n\
+          \        {\n            \"cat\": \"交通\",\n            \"types\": \"150000\"\
+          ,\n            \"keywords\": \"公交站|地铁站\",\n            \"allow\": \"公交,地铁\"\
+          ,\n            \"deny\": \"停车场,停车,加油站,充电,洗车\",\n            \"rescue\":\
+          \ \"\",\n            \"name_only\": False,\n            \"threshold\": 500,\n\
+          \            \"min_count\": 2,\n        },\n        {\n            \"cat\"\
+          : \"社区服务\",\n            \"types\": \"130000|070000\",\n            \"keywords\"\
+          : \"社区居委会|社区服务中心|党群服务中心\",\n            \"allow\": \"社区,居委会,党群\",\n    \
+          \        \"deny\": \"退役军人,派出所,物业,公司,文化服务中心,文体,文化活动\",\n            \"rescue\"\
+          : \"\",\n            \"name_only\": False,\n            \"threshold\": 500,\n\
+          \            \"min_count\": 1,\n        },\n    ]\n    return {\"cats\"\
+          : cats}\n"
+        code_language: python3
+        outputs:
+          cats:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行
+        type: code
+        variables: []
+      height: 52
+      id: '1797845197380'
+      position:
+        x: 80
+        y: 402.3346905482559
+      positionAbsolute:
+        x: 80
+        y: 402.3346905482559
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'address:{{#1797845084233.community#}}
+
+          city:长春
+
+          key:622b971436477b0c1eb88a2c5982c973
+
+          output:JSON'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: https://restapi.amap.com/v3/geocode/geo
+        variables: []
+      height: 138
+      id: '1797845219201'
+      position:
+        x: 69.28932211108946
+        y: 506.1124038912409
+      positionAbsolute:
+        x: 69.28932211108946
+        y: 506.1124038912409
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body):\n    data = json.loads(body) if isinstance(body,\
+          \ str) else body\n    ok = False\n    lng = 0.0\n    lat = 0.0\n    loc\
+          \ = \"\"\n    try:\n        if str(data.get(\"status\")) == \"1\":\n   \
+          \         geos = data.get(\"geocodes\") or []\n            if geos:\n  \
+          \              loc = geos[0].get(\"location\") or \"\"\n               \
+          \ parts = loc.split(\",\")\n                if len(parts) == 2:\n      \
+          \              lng = float(parts[0])\n                    lat = float(parts[1])\n\
+          \                    ok = True\n    except (TypeError, ValueError, AttributeError):\n\
+          \        ok = False\n    return {\"ok\": ok, \"lng\": lng, \"lat\": lat,\
+          \ \"loc\": loc}\n"
+        code_language: python3
+        outputs:
+          lat:
+            children: null
+            type: number
+          lng:
+            children: null
+            type: number
+          loc:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: boolean
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1797845219201'
+          - body
+          value_type: string
+          variable: body
+      height: 52
+      id: '1797845225949'
+      position:
+        x: 80
+        y: 664.8859087537448
+      positionAbsolute:
+        x: 80
+        y: 664.8859087537448
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 226
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1797845197380'
+        - cats
+        output_selector:
+        - '1797848335221'
+        - row
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1797845232749start
+        title: 迭代
+        type: iteration
+        width: 990
+      height: 226
+      id: '1797845232749'
+      position:
+        x: 386.7423147489369
+        y: 289.57194385141844
+      positionAbsolute:
+        x: 386.7423147489369
+        y: 289.57194385141844
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 990
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1797845232749start
+      parentId: '1797845232749'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 410.7423147489369
+        y: 357.57194385141844
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "def main(rows: list) -> dict:\n    import json\n    rows = rows or\
+          \ []\n    total = len(rows)\n    ok = sum(1 for r in rows if r.get(\"status\"\
+          ) == \"达标\")\n    warn = sum(1 for r in rows if r.get(\"status\") == \"\
+          预警\")\n    miss = sum(1 for r in rows if r.get(\"status\") == \"缺失\")\n\
+          \    cov = sum(1 for r in rows if r.get(\"n500\", 0) > 0)\n    ds = [r.get(\"\
+          nearest\", 0) for r in rows if r.get(\"nearest\")]\n    avg = sum(ds) /\
+          \ len(ds) if ds else 0.0\n    short = [r.get(\"cat\", \"\") for r in rows\
+          \ if r.get(\"status\") != \"达标\"]\n    summary = {\n        \"体检项数\": total,\n\
+          \        \"达标数\": ok,\n        \"预警数\": warn,\n        \"缺失数\": miss,\n\
+          \        \"达标率\": round(ok / total, 3) if total else 0,\n        \"覆盖率_500m\"\
+          : round(cov / total, 3) if total else 0,\n        \"平均最近距离_m\": round(avg,\
+          \ 1),\n        \"短板项\": short\n    }\n    return {\n        \"metrics_json\"\
+          : json.dumps({\"汇总\": summary, \"明细\": rows}, ensure_ascii=False),\n   \
+          \     \"ok_rate\": summary[\"达标率\"],\n        \"short\": \"、\".join(short)\
+          \ if short else \"无\"\n    }\n"
+        code_language: python3
+        outputs:
+          metrics_json:
+            children: null
+            type: string
+          ok_rate:
+            children: null
+            type: number
+          short:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1797845232749'
+          - output
+          value_type: array[object]
+          variable: rows
+      height: 52
+      id: '1797845248143'
+      position:
+        x: 1438.0029492730628
+        y: 289.57194385141844
+      positionAbsolute:
+        x: 1438.0029492730628
+        y: 289.57194385141844
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: 'Doubao-Seed-2.2-turbo '
+          provider: langgenius/volcengine_maas/volcengine_maas
+        model_selector: null
+        prompt_template:
+        - id: d9705198-78ec-48f9-88ce-95459284a5a9
+          role: system
+          text: '你是社区生活圈体检助手。你只能使用用户提供的指标 JSON 中的数据。
+
+            硬性规则：
+
+            1. 不得使用 JSON 中不存在的任何数字。
+
+            2. 不得推断未被提供的信息（如人口、房价、通勤时间）。
+
+            3. 不得使用"可能""大概""建议政府投资"这类模糊或越界表述。
+
+            4. 每个结论后面必须带对应的距离数字。
+
+
+            输出结构（固定三段）：
+
+            【整体判断】一句话，给出达标率与最突出短板。
+
+            【短板分析】逐项说明未达标类别，引用最近距离和阈值。
+
+            【居民建议】两条可立即执行的行动建议，基于现有达标设施给出替代方案。
+
+            '
+        - id: 5cf7cab7-e5e1-45b1-87b2-67952e5921f7
+          role: user
+          text: '{{#1797845248143.metrics_json#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1797845254693'
+      position:
+        x: 1468.3516303180677
+        y: 402.3346905482559
+      positionAbsolute:
+        x: 1468.3516303180677
+        y: 402.3346905482559
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(text: str, metrics_json: str) -> dict:\n    import re\n  \
+          \  src = metrics_json or \"\"\n    nums = re.findall(r\"\\d+(?:\\.\\d+)?\"\
+          , text or \"\")\n    bad = []\n    for n in set(nums):\n        if len(n.replace(\"\
+          .\", \"\")) >= 3 and n not in src:\n            bad.append(n)\n    return\
+          \ {\"passed\": len(bad) == 0, \"bad\": \",\".join(sorted(bad))}\n"
+        code_language: python3
+        outputs:
+          bad:
+            children: null
+            type: string
+          passed:
+            children: null
+            type: boolean
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1797845254693'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1797845248143'
+          - metrics_json
+          value_type: string
+          variable: metrics_json
+      height: 52
+      id: '1797845262413'
+      position:
+        x: 1500.0198192345947
+        y: 538.1250737216114
+      positionAbsolute:
+        x: 1500.0198192345947
+        y: 538.1250737216114
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1797845254693'
+          - text
+          value_type: string
+          variable: diagnosis
+        - value_selector:
+          - '1797845248143'
+          - metrics_json
+          value_type: string
+          variable: metrics
+        - value_selector:
+          - '1797845248143'
+          - ok_rate
+          value_type: number
+          variable: ok_rate
+        - value_selector:
+          - '1797845248143'
+          - short
+          value_type: string
+          variable: short
+        - value_selector:
+          - '1797845262413'
+          - passed
+          value_type: boolean
+          variable: passed
+        selected: false
+        title: 输出
+        type: end
+      height: 193
+      id: '1797845284390'
+      position:
+        x: 1455.1565516028484
+        y: 644.0932906809156
+      positionAbsolute:
+        x: 1455.1565516028484
+        y: 644.0932906809156
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(item):\n    cfg = {\n        \"cat\": item[\"\
+          cat\"],\n        \"types\": item[\"types\"],\n        \"keywords\": item[\"\
+          keywords\"],\n        \"allow\": item[\"allow\"],\n        \"deny\": item[\"\
+          deny\"],\n        \"rescue\": item.get(\"rescue\", \"\"),\n        \"name_only\"\
+          : item.get(\"name_only\", False),\n        \"threshold\": item[\"threshold\"\
+          ],\n        \"min_count\": item[\"min_count\"],\n    }\n    return {\n \
+          \       \"cat\": cfg[\"cat\"],\n        \"types\": cfg[\"types\"],\n   \
+          \     \"keywords\": cfg[\"keywords\"],\n        \"cfg_json\": json.dumps(cfg,\
+          \ ensure_ascii=False),\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        outputs:
+          cat:
+            children: null
+            type: string
+          cfg_json:
+            children: null
+            type: string
+          keywords:
+            children: null
+            type: string
+          types:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1797845232749'
+          - item
+          value_type: object
+          variable: item
+      height: 52
+      id: '1797847205088'
+      parentId: '1797845232749'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 514.7423147489369
+        y: 357.57194385141844
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        method: get
+        params: 'location:{{#1797845225949.loc#}}
+
+          radius:1500
+
+          offset:25
+
+          page:1
+
+          sortrule:distance
+
+          keywords:{{#1797847205088.keywords#}}
+
+          key:622b971436477b0c1eb88a2c5982c973
+
+          output:JSON
+
+          types:{{#1797847205088.types#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求 2
+        type: http-request
+        url: https://restapi.amap.com/v3/place/around
+        variables: []
+      height: 138
+      id: '1797847212976'
+      parentId: '1797845232749'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 816.7423147489369
+        y: 357.57194385141844
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "import json\n\ndef main(body, cfg_json):\n    cfg = json.loads(cfg_json)\n\
+          \    data = json.loads(body) if isinstance(body, str) else body\n    pois\
+          \ = data.get(\"pois\") or []\n\n    allow = [x for x in cfg[\"allow\"].split(\"\
+          ,\") if x]\n    deny = [x for x in cfg[\"deny\"].split(\",\") if x]\n  \
+          \  rescue = [x for x in cfg.get(\"rescue\", \"\").split(\",\") if x]\n \
+          \   name_only = cfg.get(\"name_only\", False)\n\n    kept = []\n    for\
+          \ p in pois:\n        name = p.get(\"name\") or \"\"\n        tc = str(p.get(\"\
+          typecode\") or \"\")\n        if any(t.startswith(\"12\") for t in tc.split(\"\
+          |\")):\n            continue\n        text = name if name_only else \"%s\
+          \ %s\" % (name, p.get(\"type\") or \"\")\n        if any(d in name for d\
+          \ in deny):\n            if not any(r in name for r in rescue):\n      \
+          \          continue\n        elif not any(a in text for a in allow):\n \
+          \           continue\n        try:\n            dist = float(p.get(\"distance\"\
+          ) or 0)\n        except (TypeError, ValueError):\n            continue\n\
+          \        if dist < 15:\n            continue\n        kept.append({\"name\"\
+          : name, \"distance\": dist})\n\n    kept.sort(key=lambda x: x[\"distance\"\
+          ])\n    nearest = kept[0][\"distance\"] if kept else None\n    c500 = sum(1\
+          \ for x in kept if x[\"distance\"] <= 500)\n    within = sum(1 for x in\
+          \ kept if x[\"distance\"] <= cfg[\"threshold\"])\n\n    if not kept:\n \
+          \       status = \"缺失\"\n    elif nearest <= cfg[\"threshold\"] and within\
+          \ >= cfg[\"min_count\"]:\n        status = \"达标\"\n    else:\n        status\
+          \ = \"预警\"\n\n    row = {\n        \"cat\": cfg[\"cat\"],\n        \"valid\"\
+          : len(kept),\n        \"nearest\": nearest,\n        \"n500\": c500,\n \
+          \       \"status\": status,\n        \"top1\": kept[0][\"name\"] if kept\
+          \ else \"\",\n        \"top2\": kept[1][\"name\"] if len(kept) > 1 else\
+          \ \"\",\n        \"top3\": kept[2][\"name\"] if len(kept) > 2 else \"\"\
+          ,\n    }\n    return {\n        \"cat\": cfg[\"cat\"],\n        \"valid\"\
+          : len(kept),\n        \"nearest\": nearest,\n        \"n500\": c500,\n \
+          \       \"status\": status,\n        \"top1\": row[\"top1\"],\n        \"\
+          top2\": row[\"top2\"],\n        \"top3\": row[\"top3\"],\n         \"row\"\
+          : row,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797845232749'
+        outputs:
+          cat:
+            children: null
+            type: string
+          n500:
+            children: null
+            type: number
+          nearest:
+            children: null
+            type: number
+          row:
+            children: null
+            type: object
+          status:
+            children: null
+            type: string
+          top1:
+            children: null
+            type: string
+          top2:
+            children: null
+            type: string
+          top3:
+            children: null
+            type: string
+          valid:
+            children: null
+            type: number
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1797847212976'
+          - body
+          value_type: string
+          variable: body
+        - value_selector:
+          - '1797847205088'
+          - cfg_json
+          value_type: string
+          variable: cfg_json
+      height: 52
+      id: '1797848335221'
+      parentId: '1797845232749'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 1118.742314748937
+        y: 357.57194385141844
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: -1723.8413713053712
+      y: -231.86562767846135
+      zoom: 1.3138551301896126
+  rag_pipeline_variables: []

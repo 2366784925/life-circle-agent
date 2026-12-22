@@ -1,0 +1,13 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/processed/
+*.log
+run.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
