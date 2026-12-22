@@ -2,6 +2,8 @@
 
 输入一个小区名称，自动调用高德地理编码与周边检索接口，统计 6 类生活设施在 500 / 1000 / 1500 米三档步行半径内的覆盖情况，输出覆盖率、最近距离、达标率三项体检指标。
 
+在线 Demo：**[2366784925.github.io/life-circle-agent](https://2366784925.github.io/life-circle-agent/)**（20 个小区可切换，数据为实际运行结果）
+
 单小区分析耗时 26–33 秒，已跑通长春市 20 个小区，累计 3308 条有效 POI、120 条体检结论。
 
 ## 项目背景
@@ -129,8 +131,11 @@ Python 3.10+ · requests · pandas · openpyxl · Dify（可视化工作流版�
 │   └── pipeline.py      主流程：读取小区、分类检索、过滤统计、导出
 ├── dify/
 │   └── 15分钟生活圈体检.yml   Dify 工作流 DSL（不含密钥）
-├── docs/img/
-│   └── workflow.png     工作流编排截图
+├── docs/
+│   ├── index.html       在线 Demo（单文件，20 小区数据内置）
+│   └── img/workflow.png 工作流编排截图
+├── tools/
+│   └── build_demo.py    由体检结果生成 Demo 页面
 ├── data/raw/
 │   └── communities.csv  小区清单
 ├── .env.example

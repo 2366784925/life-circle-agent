@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 分钟生活圈体检 · 长春 20 个小区</title>
+<style>
+  :root{
+    --ink:#16181d; --muted:#6b7280; --line:#e5e7eb; --bg:#f5f6f8;
+    --ok:#0f766e; --ok-bg:#e6f4f1; --warn:#b45309; --warn-bg:#fdf2e2;
+    --miss:#b91c1c; --miss-bg:#fdeaea; --accent:#0f766e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px 64px;}
+  header{padding:56px 0 28px;}
+  .eyebrow{font-size:12px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:10px;}
+  h1{font-size:34px; line-height:1.25; margin:0 0 12px; letter-spacing:-.02em;}
+  .lede{color:var(--muted); font-size:15px; margin:0;}
+  .divider{height:1px; background:var(--line); margin:28px 0;}
+  .picker{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px;}
+  .picker label{font-size:13px; color:var(--muted);}
+  select{
+    appearance:none; font:inherit; font-size:15px; padding:10px 38px 10px 14px;
+    border:1px solid var(--line); border-radius:10px; background:#fff;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; cursor:pointer; min-width:200px;
+  }
+  select:focus{outline:2px solid rgba(15,118,110,.35); outline-offset:1px;}
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;}
+  .card .k{font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .card .v{font-size:30px; font-weight:650; letter-spacing:-.02em;}
+  .card .v small{font-size:14px; font-weight:500; color:var(--muted); margin-left:4px;}
+  .card .s{font-size:12px; color:var(--muted); margin-top:6px;}
+  .panel{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:18px;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  th{font-size:12px; font-weight:600; color:var(--muted); background:#fafbfc;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fbfcfd;}
+  .cat{font-weight:600;}
+  .badge{display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px; font-weight:600;}
+  .b-ok{color:var(--ok); background:var(--ok-bg);}
+  .b-warn{color:var(--warn); background:var(--warn-bg);}
+  .b-miss{color:var(--miss); background:var(--miss-bg);}
+  .nearest{color:var(--muted); font-size:13px; max-width:220px; overflow:hidden; text-overflow:ellipsis;}
+  .verdict{background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; padding:18px 20px; font-size:15px;}
+  .verdict .label{font-size:12px; color:var(--muted); margin-bottom:8px; letter-spacing:.06em;}
+  footer{margin-top:32px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+  footer a{color:var(--accent); text-decoration:none;}
+  footer p{margin:6px 0;}
+  @media (max-width:720px){
+    header{padding:34px 0 20px;}
+    h1{font-size:26px;}
+    .cards{grid-template-columns:1fr; gap:10px;}
+    .card .v{font-size:26px;}
+    .panel{overflow-x:auto;}
+    table{font-size:13px;}
+    th,td{padding:9px 11px;}
+    .nearest, th:nth-child(2){display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">社区尺度 · 空间体检</div>
+    <h1>15 分钟生活圈体检</h1>
+    <p class="lede">长春市 20 个小区 · 6 类设施 · 500 / 1000 / 1500 米三档步行半径</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <div class="picker">
+    <label for="picker">选择小区</label>
+    <select id="picker"></select>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="k">达标率</div>
+      <div class="v" id="m-rate">—</div>
+      <div class="s" id="m-rate-s">&nbsp;</div>
+    </div>
+    <div class="card">
+      <div class="k">500 米覆盖率</div>
+      <div class="v" id="m-cover">—</div>
+      <div class="s">六类设施在 500 米内可达的比例</div>
+    </div>
+    <div class="card">
+      <div class="k">平均最近距离</div>
+      <div class="v" id="m-avg">—</div>
+      <div class="s">六类设施最近一处的直线距离均值</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>设施类别</th>
+          <th>最近一处</th>
+          <th class="num">最近距离</th>
+          <th class="num">500m</th>
+          <th class="num">1000m</th>
+          <th class="num">1500m</th>
+          <th>判定</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="verdict">
+    <div class="label">体检结论</div>
+    <div id="verdict"></div>
+  </div>
+
+  <footer>
+    <p>数据来源：高德开放平台 Web 服务 API（地理编码 + 周边检索），2026 年 12 月采集，累计 3308 条有效 POI。本页为静态结果展示，数字均为本地脚本实际运行输出，非实时查询。</p>
+    <p>距离为直线距离，非步行路径距离；判定阈值 500 米，交通类要求 500 米内至少 2 处，其余类别至少 1 处。</p>
+    <p>20 个小区平均达标率 73.3%。源码与计算逻辑见 <a href="https://github.com/2366784925/life-circle-agent" target="_blank" rel="noopener">github.com/2366784925/life-circle-agent</a>。</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"name":"华正小区","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":263.8,"weak":"文体","items":[{"cat":"医疗","near":133.0,"need":1,"n500":11,"n1000":11,"n1500":11,"status":"达标","nearName":"张凤芹西医内科诊所","count":11},{"cat":"教育","near":284.0,"need":1,"n500":3,"n1000":14,"n1500":22,"status":"达标","nearName":"宽城区第二实验小学","count":22},{"cat":"商业","near":40.0,"need":1,"n500":36,"n1000":56,"n1500":56,"status":"达标","nearName":"大铁门市场","count":56},{"cat":"文体","near":816.0,"need":1,"n500":0,"n1000":9,"n1500":15,"status":"预警","nearName":"长春市胜利公园工会委员会","count":15},{"cat":"交通","near":79.0,"need":2,"n500":12,"n1000":47,"n1500":74,"status":"达标","nearName":"辽宁路(公交站)","count":74},{"cat":"社区服务","near":231.0,"need":1,"n500":5,"n1000":12,"n1500":26,"status":"达标","nearName":"人社综合服务窗口(站前街道北京大街社区)","count":26}]},{"name":"通化路小区","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":276.8,"weak":"文体","items":[{"cat":"医疗","near":63.0,"need":1,"n500":30,"n1000":30,"n1500":30,"status":"达标","nearName":"曙光社区卫生服务中心康复科","count":30},{"cat":"教育","near":487.0,"need":1,"n500":1,"n1000":11,"n1500":20,"status":"达标","nearName":"树勋小学","count":20},{"cat":"商业","near":74.0,"need":1,"n500":43,"n1000":61,"n1500":61,"status":"达标","nearName":"绿康肉业火锅超市(平阳店)","count":61},{"cat":"文体","near":658.0,"need":1,"n500":0,"n1000":28,"n1500":29,"status":"预警","nearName":"长春动植物公园儿童动物园-环尾狐猴","count":29},{"cat":"交通","near":79.0,"need":2,"n500":9,"n1000":38,"n1500":75,"status":"达标","nearName":"平阳街(公交站)","count":75},{"cat":"社区服务","near":300.0,"need":1,"n500":7,"n1000":27,"n1500":47,"status":"达标","nearName":"师大东电社区居委会","count":47}]},{"name":"中环11区","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":342.3,"weak":"文体","items":[{"cat":"医疗","near":70.0,"need":1,"n500":32,"n1000":32,"n1500":32,"status":"达标","nearName":"萱禾口腔","count":32},{"cat":"教育","near":498.0,"need":1,"n500":1,"n1000":17,"n1500":37,"status":"达标","nearName":"长春市南关区启明星幼儿园","count":37},{"cat":"商业","near":115.0,"need":1,"n500":21,"n1000":60,"n1500":60,"status":"达标","nearName":"春运超市(中环11区店)","count":60},{"cat":"文体","near":1104.0,"need":1,"n500":0,"n1000":0,"n1500":3,"status":"预警","nearName":"廉政文化公园","count":3},{"cat":"交通","near":88.0,"need":2,"n500":15,"n1000":41,"n1500":75,"status":"达标","nearName":"东三马路小学(公交站)","count":75},{"cat":"社区服务","near":179.0,"need":1,"n500":8,"n1000":47,"n1500":53,"status":"达标","nearName":"东大社区居委会","count":53}]},{"name":"临河风景","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":332.5,"weak":"文体","items":[{"cat":"医疗","near":244.0,"need":1,"n500":14,"n1000":19,"n1500":19,"status":"达标","nearName":"新白医口腔门诊部","count":19},{"cat":"教育","near":303.0,"need":1,"n500":3,"n1000":11,"n1500":19,"status":"达标","nearName":"常春藤幼儿园(北海路)","count":19},{"cat":"商业","near":177.0,"need":1,"n500":9,"n1000":48,"n1500":60,"status":"达标","nearName":"嘉乐福生鲜超市","count":60},{"cat":"文体","near":645.0,"need":1,"n500":0,"n1000":1,"n1500":5,"status":"预警","nearName":"北海公园2期","count":5},{"cat":"交通","near":274.0,"need":2,"n500":6,"n1000":24,"n1500":49,"status":"达标","nearName":"经开五区(公交站)","count":49},{"cat":"社区服务","near":352.0,"need":1,"n500":2,"n1000":9,"n1500":15,"status":"达标","nearName":"中共北海路社区委员会服务民生工作站","count":15}]},{"name":"南湖新村","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":230.3,"weak":"文体","items":[{"cat":"医疗","near":82.0,"need":1,"n500":16,"n1000":25,"n1500":25,"status":"达标","nearName":"丽雅口腔诊所","count":25},{"cat":"教育","near":276.0,"need":1,"n500":2,"n1000":3,"n1500":10,"status":"达标","nearName":"长春市育文实验幼儿园","count":10},{"cat":"商业","near":46.0,"need":1,"n500":13,"n1000":27,"n1500":58,"status":"达标","nearName":"京磁超市(南湖新村店)","count":58},{"cat":"文体","near":713.0,"need":1,"n500":0,"n1000":2,"n1500":12,"status":"预警","nearName":"南湖公园-观雨廊","count":12},{"cat":"交通","near":69.0,"need":2,"n500":3,"n1000":11,"n1500":31,"status":"达标","nearName":"省二实验中学(公交站)","count":31},{"cat":"社区服务","near":196.0,"need":1,"n500":11,"n1000":11,"n1500":26,"status":"达标","nearName":"湖东社区党群服务中心","count":26}]},{"name":"中海兰庭","total":6,"ok":4,"warn":2,"miss":0,"rate":0.667,"cover":0.667,"avg":382.8,"weak":"文体、社区服务","items":[{"cat":"医疗","near":161.0,"need":1,"n500":27,"n1000":27,"n1500":27,"status":"达标","nearName":"方丽口腔诊所","count":27},{"cat":"教育","near":193.0,"need":1,"n500":7,"n1000":12,"n1500":17,"status":"达标","nearName":"长春新区先行幼儿园","count":17},{"cat":"商业","near":146.0,"need":1,"n500":18,"n1000":27,"n1500":40,"status":"达标","nearName":"季小强生鲜(龙海路店)","count":40},{"cat":"文体","near":1009.0,"need":1,"n500":0,"n1000":0,"n1500":2,"status":"预警","nearName":"香湾公园","count":2},{"cat":"交通","near":283.0,"need":2,"n500":8,"n1000":20,"n1500":35,"status":"达标","nearName":"龙海路(公交站)","count":35},{"cat":"社区服务","near":505.0,"need":1,"n500":0,"n1000":2,"n1500":4,"status":"预警","nearName":"富强社区居民委员会","count":4}]},{"name":"融创御湖宸院","total":6,"ok":3,"warn":3,"miss":0,"rate":0.5,"cover":0.5,"avg":574.7,"weak":"教育、文体、社区服务","items":[{"cat":"医疗","near":484.0,"need":1,"n500":1,"n1000":10,"n1500":23,"status":"达标","nearName":"高新区徐宝荣妇科诊所","count":23},{"cat":"教育","near":800.0,"need":1,"n500":0,"n1000":6,"n1500":17,"status":"预警","nearName":"兰橙幼儿园(高新校区)","count":17},{"cat":"商业","near":492.0,"need":1,"n500":1,"n1000":15,"n1500":47,"status":"达标","nearName":"蓝雨综合超市(万龙丽水湾店)","count":47},{"cat":"文体","near":599.0,"need":1,"n500":0,"n1000":1,"n1500":2,"status":"预警","nearName":"幸福公园","count":2},{"cat":"交通","near":288.0,"need":2,"n500":5,"n1000":15,"n1500":36,"status":"达标","nearName":"锦湖大路(公交站)","count":36},{"cat":"社区服务","near":785.0,"need":1,"n500":0,"n1000":1,"n1500":1,"status":"预警","nearName":"富强社区居民委员会","count":1}]},{"name":"益田御水丹堤","total":6,"ok":4,"warn":2,"miss":0,"rate":0.667,"cover":0.667,"avg":452.2,"weak":"文体、社区服务","items":[{"cat":"医疗","near":102.0,"need":1,"n500":4,"n1000":16,"n1500":24,"status":"达标","nearName":"清风坛中医门诊","count":24},{"cat":"教育","near":350.0,"need":1,"n500":2,"n1000":6,"n1500":11,"status":"达标","nearName":"新区佰思特幼儿园","count":11},{"cat":"商业","near":142.0,"need":1,"n500":5,"n1000":20,"n1500":48,"status":"达标","nearName":"地源生鲜(益田店)","count":48},{"cat":"文体","near":891.0,"need":1,"n500":0,"n1000":1,"n1500":1,"status":"预警","nearName":"幸福公园","count":1},{"cat":"交通","near":241.0,"need":2,"n500":3,"n1000":15,"n1500":44,"status":"达标","nearName":"超胜街(公交站)","count":44},{"cat":"社区服务","near":987.0,"need":1,"n500":0,"n1000":1,"n1500":3,"status":"预警","nearName":"超胜社区居民委员会","count":3}]},{"name":"恒盛豪庭","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":285.2,"weak":"文体","items":[{"cat":"医疗","near":92.0,"need":1,"n500":19,"n1000":29,"n1500":29,"status":"达标","nearName":"长春新区仁华医院","count":29},{"cat":"教育","near":136.0,"need":1,"n500":6,"n1000":12,"n1500":18,"status":"达标","nearName":"亲宝维尼幼儿园","count":18},{"cat":"商业","near":59.0,"need":1,"n500":13,"n1000":35,"n1500":54,"status":"达标","nearName":"百鑫生鲜超市(超然街店)","count":54},{"cat":"文体","near":955.0,"need":1,"n500":0,"n1000":1,"n1500":3,"status":"预警","nearName":"香榭里公园","count":3},{"cat":"交通","near":116.0,"need":2,"n500":5,"n1000":20,"n1500":39,"status":"达标","nearName":"创意路(公交站)","count":39},{"cat":"社区服务","near":353.0,"need":1,"n500":1,"n1000":4,"n1500":8,"status":"达标","nearName":"睿智社区居民委员会","count":8}]},{"name":"净苑小区","total":6,"ok":2,"warn":3,"miss":1,"rate":0.333,"cover":0.333,"avg":502.2,"weak":"教育、商业、文体、社区服务","items":[{"cat":"医疗","near":166.0,"need":1,"n500":9,"n1000":15,"n1500":18,"status":"达标","nearName":"长春净月高新技术产业开发区永兴社区卫生服务中心基本公共卫生服务大厅","count":18},{"cat":"教育","near":815.0,"need":1,"n500":0,"n1000":2,"n1500":4,"status":"预警","nearName":"童晟智教聚业幼儿园","count":4},{"cat":"商业","near":534.0,"need":1,"n500":0,"n1000":7,"n1500":14,"status":"预警","nearName":"欧亚超市(净月一店)","count":14},{"cat":"文体","near":null,"need":1,"n500":0,"n1000":0,"n1500":0,"status":"缺失","nearName":"","count":0},{"cat":"交通","near":183.0,"need":2,"n500":4,"n1000":13,"n1500":30,"status":"达标","nearName":"银杏路(公交站)","count":30},{"cat":"社区服务","near":813.0,"need":1,"n500":0,"n1000":1,"n1500":6,"status":"预警","nearName":"潭西社区居民委员会","count":6}]},{"name":"万科金域华府","total":6,"ok":3,"warn":3,"miss":0,"rate":0.5,"cover":0.5,"avg":538.3,"weak":"教育、文体、社区服务","items":[{"cat":"医疗","near":196.0,"need":1,"n500":1,"n1000":12,"n1500":28,"status":"达标","nearName":"吉林大学白求恩第一医院二部","count":28},{"cat":"教育","near":650.0,"need":1,"n500":0,"n1000":4,"n1500":7,"status":"预警","nearName":"省直机关第三幼儿园","count":7},{"cat":"商业","near":179.0,"need":1,"n500":1,"n1000":12,"n1500":42,"status":"达标","nearName":"鲜万家生鲜水果超市","count":42},{"cat":"文体","near":1072.0,"need":1,"n500":0,"n1000":0,"n1500":5,"status":"预警","nearName":"北湖英才运动公园","count":5},{"cat":"交通","near":457.0,"need":2,"n500":4,"n1000":14,"n1500":25,"status":"达标","nearName":"北湾东街北(公交站)","count":25},{"cat":"社区服务","near":676.0,"need":1,"n500":0,"n1000":7,"n1500":12,"status":"预警","nearName":"党群服务中心","count":12}]},{"name":"中海·龙玺","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":306.8,"weak":"文体","items":[{"cat":"医疗","near":61.0,"need":1,"n500":6,"n1000":30,"n1500":30,"status":"达标","nearName":"高新园区爱菲尔口腔门诊部","count":30},{"cat":"教育","near":297.0,"need":1,"n500":3,"n1000":9,"n1500":13,"status":"达标","nearName":"长春新区金书童幼儿园","count":13},{"cat":"商业","near":44.0,"need":1,"n500":9,"n1000":34,"n1500":51,"status":"达标","nearName":"鑫意生鲜超市(中海龙玺店)","count":51},{"cat":"文体","near":1056.0,"need":1,"n500":0,"n1000":0,"n1500":3,"status":"预警","nearName":"北湖明溪公园","count":3},{"cat":"交通","near":244.0,"need":2,"n500":6,"n1000":10,"n1500":34,"status":"达标","nearName":"应化新路(公交站)","count":34},{"cat":"社区服务","near":139.0,"need":1,"n500":5,"n1000":10,"n1500":12,"status":"达标","nearName":"盛北社区党群服务中心","count":12}]},{"name":"澳海澜郡","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":250.2,"weak":"文体","items":[{"cat":"医疗","near":65.0,"need":1,"n500":13,"n1000":14,"n1500":14,"status":"达标","nearName":"瑞康中西医结合门诊部","count":14},{"cat":"教育","near":50.0,"need":1,"n500":3,"n1000":5,"n1500":6,"status":"达标","nearName":"爱尚迪贝瑞幼儿园","count":6},{"cat":"商业","near":17.0,"need":1,"n500":23,"n1000":32,"n1500":37,"status":"达标","nearName":"守望生鲜批发(澳海澜郡店)","count":37},{"cat":"文体","near":862.0,"need":1,"n500":0,"n1000":3,"n1500":5,"status":"预警","nearName":"长春奥林匹克公园","count":5},{"cat":"交通","near":59.0,"need":2,"n500":6,"n1000":12,"n1500":20,"status":"达标","nearName":"澳海澜郡(公交站)","count":20},{"cat":"社区服务","near":448.0,"need":1,"n500":3,"n1000":4,"n1500":4,"status":"达标","nearName":"之悦社区党群服务中心","count":4}]},{"name":"伟峰·桂堂东","total":6,"ok":2,"warn":3,"miss":1,"rate":0.333,"cover":0.333,"avg":609.4,"weak":"医疗、教育、文体、社区服务","items":[{"cat":"医疗","near":660.0,"need":1,"n500":0,"n1000":2,"n1500":3,"status":"预警","nearName":"唯易中医诊所","count":3},{"cat":"教育","near":684.0,"need":1,"n500":0,"n1000":1,"n1500":2,"status":"预警","nearName":"雅居幼儿园","count":2},{"cat":"商业","near":294.0,"need":1,"n500":1,"n1000":6,"n1500":9,"status":"达标","nearName":"中天东君府生鲜水果蔬菜粮油超市","count":9},{"cat":"文体","near":null,"need":1,"n500":0,"n1000":0,"n1500":0,"status":"缺失","nearName":"","count":0},{"cat":"交通","near":194.0,"need":2,"n500":3,"n1000":8,"n1500":17,"status":"达标","nearName":"中天东君府(公交站)","count":17},{"cat":"社区服务","near":1215.0,"need":1,"n500":0,"n1000":0,"n1500":2,"status":"预警","nearName":"林溪社区党群服务中心","count":2}]},{"name":"嘉惠第五园","total":6,"ok":6,"warn":0,"miss":0,"rate":1.0,"cover":1.0,"avg":285.0,"weak":"无","items":[{"cat":"医疗","near":112.0,"need":1,"n500":25,"n1000":34,"n1500":34,"status":"达标","nearName":"昆山社区卫生服务站","count":34},{"cat":"教育","near":497.0,"need":1,"n500":1,"n1000":8,"n1500":16,"status":"达标","nearName":"长春经济技术开发区金太阳幼儿园","count":16},{"cat":"商业","near":85.0,"need":1,"n500":1,"n1000":43,"n1500":57,"status":"达标","nearName":"鑫美生鲜超市","count":57},{"cat":"文体","near":430.0,"need":1,"n500":1,"n1000":1,"n1500":3,"status":"达标","nearName":"健身广场","count":3},{"cat":"交通","near":108.0,"need":2,"n500":6,"n1000":29,"n1500":52,"status":"达标","nearName":"东南湖大路(金川街)(公交站)","count":52},{"cat":"社区服务","near":478.0,"need":1,"n500":2,"n1000":8,"n1500":19,"status":"达标","nearName":"工会驿站(长春市经开区昆山社区)","count":19}]},{"name":"中海南湖壹品","total":6,"ok":4,"warn":2,"miss":0,"rate":0.667,"cover":0.667,"avg":435.8,"weak":"文体、社区服务","items":[{"cat":"医疗","near":258.0,"need":1,"n500":8,"n1000":29,"n1500":29,"status":"达标","nearName":"元康西医内科诊所","count":29},{"cat":"教育","near":306.0,"need":1,"n500":2,"n1000":8,"n1500":14,"status":"达标","nearName":"赫行实验幼儿园赛德堡分园","count":14},{"cat":"商业","near":224.0,"need":1,"n500":6,"n1000":34,"n1500":56,"status":"达标","nearName":"利春超市(新星宇新筑一品店)","count":56},{"cat":"文体","near":1054.0,"need":1,"n500":0,"n1000":0,"n1500":3,"status":"预警","nearName":"北海公园2期","count":3},{"cat":"交通","near":139.0,"need":2,"n500":3,"n1000":18,"n1500":57,"status":"达标","nearName":"苏州南街(公交站)","count":57},{"cat":"社区服务","near":634.0,"need":1,"n500":0,"n1000":4,"n1500":7,"status":"预警","nearName":"中共临河街道仙台社区委员会服务民生工作站","count":7}]},{"name":"安华美域","total":6,"ok":4,"warn":2,"miss":0,"rate":0.667,"cover":0.667,"avg":384.0,"weak":"文体、社区服务","items":[{"cat":"医疗","near":35.0,"need":1,"n500":7,"n1000":31,"n1500":31,"status":"达标","nearName":"经开区长春中医诊所(昆山路店)","count":31},{"cat":"教育","near":121.0,"need":1,"n500":2,"n1000":7,"n1500":16,"status":"达标","nearName":"赫行实验幼儿园赛德堡分园","count":16},{"cat":"商业","near":212.0,"need":1,"n500":2,"n1000":30,"n1500":58,"status":"达标","nearName":"百世邻里海艳便民超市(烟草小区店)","count":58},{"cat":"文体","near":837.0,"need":1,"n500":0,"n1000":1,"n1500":3,"status":"预警","nearName":"健身广场","count":3},{"cat":"交通","near":294.0,"need":2,"n500":5,"n1000":22,"n1500":65,"status":"达标","nearName":"赛德广场(公交站)","count":65},{"cat":"社区服务","near":805.0,"need":1,"n500":0,"n1000":3,"n1500":10,"status":"预警","nearName":"临河街道威海社区新大宜时代楼宇党群服务站","count":10}]},{"name":"吉盛小区","total":6,"ok":6,"warn":0,"miss":0,"rate":1.0,"cover":1.0,"avg":182.2,"weak":"无","items":[{"cat":"医疗","near":80.0,"need":1,"n500":21,"n1000":21,"n1500":21,"status":"达标","nearName":"东盛社区卫生服务站","count":21},{"cat":"教育","near":308.0,"need":1,"n500":4,"n1000":14,"n1500":31,"status":"达标","nearName":"东盛小学","count":31},{"cat":"商业","near":39.0,"need":1,"n500":37,"n1000":59,"n1500":59,"status":"达标","nearName":"沙棘生活超市","count":59},{"cat":"文体","near":368.0,"need":1,"n500":4,"n1000":5,"n1500":8,"status":"达标","nearName":"劳动公园-健身区","count":8},{"cat":"交通","near":215.0,"need":2,"n500":6,"n1000":30,"n1500":71,"status":"达标","nearName":"吉盛小区B区(公交站)","count":71},{"cat":"社区服务","near":83.0,"need":1,"n500":2,"n1000":21,"n1500":42,"status":"达标","nearName":"爱之家社区团购服务中心","count":42}]},{"name":"亚泰花园","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":241.2,"weak":"文体","items":[{"cat":"医疗","near":40.0,"need":1,"n500":26,"n1000":26,"n1500":26,"status":"达标","nearName":"二道区蓝宝石综合门诊口腔科","count":26},{"cat":"教育","near":357.0,"need":1,"n500":2,"n1000":19,"n1500":34,"status":"达标","nearName":"东盛小学","count":34},{"cat":"商业","near":46.0,"need":1,"n500":27,"n1000":62,"n1500":62,"status":"达标","nearName":"宋运亮生鲜超市亚泰花园樱花苑店","count":62},{"cat":"文体","near":864.0,"need":1,"n500":0,"n1000":5,"n1500":7,"status":"预警","nearName":"劳动公园-儿童活动区","count":7},{"cat":"交通","near":68.0,"need":2,"n500":11,"n1000":33,"n1500":75,"status":"达标","nearName":"东盛路派出所(公交站)","count":75},{"cat":"社区服务","near":72.0,"need":1,"n500":5,"n1000":19,"n1500":43,"status":"达标","nearName":"亚泰社区党群服务中心","count":43}]},{"name":"吉达花园","total":6,"ok":5,"warn":1,"miss":0,"rate":0.833,"cover":0.833,"avg":356.0,"weak":"文体","items":[{"cat":"医疗","near":265.0,"need":1,"n500":16,"n1000":28,"n1500":28,"status":"达标","nearName":"安信口腔","count":28},{"cat":"教育","near":327.0,"need":1,"n500":3,"n1000":15,"n1500":37,"status":"达标","nearName":"好孩子双语幼儿园","count":37},{"cat":"商业","near":227.0,"need":1,"n500":16,"n1000":63,"n1500":63,"status":"达标","nearName":"平价水果蔬菜(吉达花园3期店)","count":63},{"cat":"文体","near":765.0,"need":1,"n500":0,"n1000":1,"n1500":4,"status":"预警","nearName":"长春公园历史长廊","count":4},{"cat":"交通","near":279.0,"need":2,"n500":9,"n1000":34,"n1500":75,"status":"达标","nearName":"绿园交警队(公交站)","count":75},{"cat":"社区服务","near":273.0,"need":1,"n500":6,"n1000":27,"n1500":51,"status":"达标","nearName":"世纪社区居委会","count":51}]}];
+const AVG_RATE = 0.7332;
+
+const picker = document.getElementById('picker');
+const rowsEl = document.getElementById('rows');
+
+DATA.forEach(function (c, i) {
+  const opt = document.createElement('option');
+  opt.value = String(i);
+  opt.textContent = c.name;
+  picker.appendChild(opt);
+});
+
+function pct(v) {
+  return (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
+}
+function meters(v) {
+  return (v === null || v === undefined) ? '—' : Math.round(v) + '<small> m</small>';
+}
+function badge(status) {
+  if (status === '达标') return '<span class="badge b-ok">达标</span>';
+  if (status === '预警') return '<span class="badge b-warn">预警</span>';
+  return '<span class="badge b-miss">缺失</span>';
+}
+
+function verdict(c) {
+  const okCats = c.items.filter(function (x) { return x.status === '达标'; }).map(function (x) { return x.cat; });
+  const bad = c.items.filter(function (x) { return x.status !== '达标'; });
+  let t = c.name + ' 在 ' + c.total + ' 项体检中达标 ' + c.ok + ' 项';
+  if (okCats.length) t += '，' + okCats.join('、') + ' 均在 500 米内可达';
+  if (bad.length) {
+    const b = bad[0];
+    if (b.near !== null && b.near > 500) {
+      t += '。短板在' + b.cat + '：最近一处为「' + b.nearName + '」，直线距离 ' + Math.round(b.near) + ' 米，超出 500 米阈值 ' + Math.round(b.near - 500) + ' 米';
+    } else if (b.near !== null) {
+      t += '。短板在' + b.cat + '：500 米内仅 ' + b.n500 + ' 处，未达到要求的 ' + b.need + ' 处';
+    } else {
+      t += '。短板在' + b.cat + '：检索范围内无有效设施';
+    }
+    if (bad.length > 1) t += '；另有 ' + (bad.length - 1) + ' 类同样未达标';
+  } else {
+    t += '，六类设施全部达标';
+  }
+  return t + '。';
+}
+
+function render(i) {
+  const c = DATA[i];
+  const rateDiff = (c.rate !== null) ? (c.rate - AVG_RATE) * 100 : 0;
+  const diffText = Math.abs(rateDiff) < 0.05
+    ? '与 20 个小区平均水平持平'
+    : (rateDiff > 0 ? '高于 20 个小区平均 ' : '低于 20 个小区平均 ') + Math.abs(rateDiff).toFixed(1) + ' 个百分点';
+
+  document.getElementById('m-rate').innerHTML = pct(c.rate);
+  document.getElementById('m-rate-s').textContent = c.ok + ' / ' + c.total + ' 项达标 · ' + diffText;
+  document.getElementById('m-cover').innerHTML = pct(c.cover);
+  document.getElementById('m-avg').innerHTML = meters(c.avg);
+
+  rowsEl.innerHTML = c.items.map(function (x) {
+    return '<tr>'
+      + '<td class="cat">' + x.cat + '</td>'
+      + '<td class="nearest">' + (x.nearName || '—') + '</td>'
+      + '<td class="num">' + (x.near === null ? '—' : Math.round(x.near) + ' m') + '</td>'
+      + '<td class="num">' + x.n500 + '</td>'
+      + '<td class="num">' + x.n1000 + '</td>'
+      + '<td class="num">' + x.n1500 + '</td>'
+      + '<td>' + badge(x.status) + '</td>'
+      + '</tr>';
+  }).join('');
+
+  document.getElementById('verdict').textContent = verdict(c);
+}
+
+picker.addEventListener('change', function () { render(Number(picker.value)); });
+render(0);
+</script>
+</body>
+</html>
